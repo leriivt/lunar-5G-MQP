@@ -121,9 +121,9 @@ class MainWindow(QMainWindow):
         self.mode_toggle.clicked.connect(self.toggle_mode)
         btns.addRow(self.mode_toggle)
 
-        flush_logs = QPushButton("Flush log files")
-        flush_logs.clicked.connect(self.flush_log_files)
-        btns.addRow(flush_logs)   
+        flush_data = QPushButton("Clear graph data")
+        flush_data.clicked.connect(self.flush_data)
+        btns.addRow(flush_data)   
         layout.addWidget(main_btns)
 
         # Config templates: one row per node, path box + Browse. Manual and bulk runs build their
@@ -640,14 +640,11 @@ class MainWindow(QMainWindow):
         # Load each mode's gNB conf. The UE conf box is left alone: the PHY UE script takes no conf.
         self.gnb_conf.setText(RFSIM_GNB_CONF if self.sim_mode else PHY_GNB_CONF)
 
-    def flush_log_files(self):
-        """Flush the gnb/ue log files."""
-        for log_file in (NR_MAC_STATS, NR_L1_STATS):
-            try:
-                with open(log_file, "w"):
-                    pass
-            except OSError as e:
-                print(f"Error flushing {log_file}: {e}")
+    def flush_data(self):
+        """Flush the GUI graph data"""
+        self.graph.clear()
+        self.bler_graph.set_curves({})
+        
 
 
     def _button(self, text, command):
@@ -895,7 +892,6 @@ class MainWindow(QMainWindow):
         
     def stop_all(self):
         """Stop the UE, then the gNB."""
-        print("Stopping all processes...")
         self.stopper = QProcess(self)
         stopper = self.stopper
         stopper.finished.connect(self._stopper_finished)
@@ -909,6 +905,11 @@ class MainWindow(QMainWindow):
 
         # Last-resort escalation if the stop script is unable to clean children.
         QTimer.singleShot(1500, self._force_kill_managed_processes)
+
+        #stop the timer if it is running
+        if self.timer is not None:
+            self.timer.stop()
+            self.timer = None
 
     def _stopper_finished(self, *_):
         if self.stopper is not None:

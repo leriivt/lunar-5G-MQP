@@ -1205,6 +1205,8 @@ class PlannerApp(QWidget):
 
     # ---- export --------------------------------------------------------------
     def export(self):
+        """Export the current gNB + UE placement as a run folder for the RFSim simulator, save a png of the UE/ gNB map."""
+
         if self.mode != "region" or not all(self.points.values()):
             QMessageBox.warning(self, "Not ready", "Open a region and place both the gNB and the UE.")
             return
@@ -1230,7 +1232,13 @@ class PlannerApp(QWidget):
             return
         run_dir = make_run_folder(out_dir, self.region.label)
         export_configs(run_dir, TEMPLATE_DIR, g, u, heights["gNB"], heights["UE"], bdem)
+
+        placement_png = os.path.join(run_dir, "placement.png")
+        if not self.canvas.grab().save(placement_png, "PNG"):
+            QMessageBox.critical(self, "Export failed", f"Could not save placement image:\n{placement_png}")
+            return
         self._set_status(f"Exported to:\n{run_dir}")
+
 
     # ---- site plans for bulk data collection ---------------------------------
     def save_site_plan(self):
