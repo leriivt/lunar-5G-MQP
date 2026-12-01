@@ -214,7 +214,47 @@ class MainWindow(QMainWindow):
         graph_row.addWidget(self.graph, 3)
         graph_row.addWidget(self.bler_graph, 2)
         self.logs.addTab(graph_tab, "Live graph")
+        # Show the planner image stored beside the selected gNB config.
+        placement = QWidget()
+        placement_layout = QVBoxLayout(placement)
+        self.placement_image = QLabel()
+        self.placement_image.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.placement_scroll = QScrollArea()
+        self.placement_scroll.setWidgetResizable(False)
+        self.placement_scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.placement_scroll.setWidget(self.placement_image)
+        placement_layout.addWidget(self.placement_scroll)
+        self.logs.addTab(placement, "Placement")
+        self.gnb_conf.textChanged.connect(self._refresh_placement)
+        self._refresh_placement()
         layout.addWidget(self.logs, 1)
+
+    def _refresh_placement(self, *_):
+        """Display placement.png from the selected gNB config's directory."""
+        conf_path = self._gnb_conf_path()
+        if not conf_path:
+            self.placement_image.setText("Select a gNB config to view its placement.")
+            self.placement_image.setToolTip("")
+            self.placement_image.adjustSize()
+            return
+
+        image_path = os.path.join(os.path.dirname(conf_path), "placement.png")
+        if not os.path.isfile(image_path):
+            self.placement_image.setText(f"No placement image found:\n{image_path}")
+            self.placement_image.setToolTip("")
+            self.placement_image.adjustSize()
+            return
+
+        pixmap = QPixmap(image_path)
+        if pixmap.isNull():
+            self.placement_image.setText(f"Could not load placement image:\n{image_path}")
+            self.placement_image.setToolTip(image_path)
+            self.placement_image.adjustSize()
+            return
+
+        self.placement_image.setPixmap(pixmap)
+        self.placement_image.setToolTip(image_path)
+        self.placement_image.resize(pixmap.size())
 
     # ---- bulk data collection ------------------------------------------------
     def _build_plans_group(self):
