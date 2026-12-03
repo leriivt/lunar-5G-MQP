@@ -67,7 +67,7 @@ REGION_ALIASES = {"Leibnitz_Beta_Plateau": "Mons_Mouton"}   # same massif (see B
 # ----------------------------------------------------------------------------
 # Config export
 # ----------------------------------------------------------------------------
-GNB_CONF = "gnb.sa.band78.fr1.106PRB.usrpb210.bictr.conf"
+GNB_CONF = "gnb.sa.band78.fr1.106PRB.usrpx310.bictr.conf"
 UE_CONF = "ue.bictr.conf"
 BLOCK_GNB_SIDE = "rfsimu_channel_enB0"   # TX = gNB, RX = UE
 BLOCK_UE_SIDE = "rfsimu_channel_ue0"     # TX = UE,  RX = gNB (swapped)
