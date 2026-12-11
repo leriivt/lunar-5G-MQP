@@ -1,0 +1,222 @@
+; PROPSim Simulation File, version 3.0
+
+[Simulation]
+Description = Just a pass through
+Creator = EditingWizard
+RealTimeSampleClock = 200000000 Hz
+ClosedRoute = true
+RFLOAutoSet = false
+FadingMargin = 10 dB
+SplitTime = 2
+CombinedBands = 1
+AllocationType = NORMAL
+SimulationUsageType = NORMAL
+DBBClockMode = ASYNC_CLOCK
+FixedInsertionDelay = 0
+InterpolationMode = Coeff Interpolation
+ScalingMode = Groups
+EmulatorType = Platform2
+EmulationWrappingMode = 0
+
+[Multi Group 0]
+Channel groups = 0
+CombinedBands = 1
+SplitTime = 2
+
+[Multi Group 1]
+Channel groups = 1
+CombinedBands = 1
+SplitTime = 2
+
+[Channel Group 0]
+SubGroups = 10000
+Channels = 0
+CenterFrequency = 3319680000 Hz
+Immutable = false
+Direction = UPLINK
+Group type = SISO
+Group name = Downlink
+
+[Channel Group 1]
+SubGroups = 20000
+Channels = 1
+CenterFrequency = 3319680000 Hz
+Immutable = false
+Direction = UPLINK
+Group type = SISO
+Group name = Uplink
+
+[SubGroup 10000]
+LinkLevel = -30 dBm
+BypassState = false
+OutputFrequency = 3319680000 Hz
+InputFrequency = 3319680000 Hz
+SpeedFactor = 1
+InputConnectorDuplexMode = DUPLEX
+OutputConnectorDuplexMode = DUPLEX
+
+[SubGroup 20000]
+LinkLevel = -30 dBm
+BypassState = false
+OutputFrequency = 3319680000 Hz
+InputFrequency = 3319680000 Hz
+SpeedFactor = 1
+InputConnectorDuplexMode = DUPLEX
+OutputConnectorDuplexMode = DUPLEX
+
+[Channel 0]
+Input = 0
+Output = 0
+CirUpdateRate = 1230.362284 Hz
+SubGroup = 10000
+CirSourceFile = NoModel.tap
+CirControlFile = NoModel_R1_0_F.sim
+RandomSeed = UNIQUE_LINKS
+
+[Channel 1]
+Input = 1
+Output = 1
+CirUpdateRate = 1230.362284 Hz
+SubGroup = 20000
+CirSourceFile = NoModel.tap
+CirControlFile = NoModel_R2_1_F.sim
+RandomSeed = UNIQUE_LINKS
+
+[Input 0]
+InputName = gNB TX-TX1
+AvgInputLevel = -20 dBm
+CrestFactor = 12 dB
+InLoss = 0 dB
+SpectralInversion = 0
+InputType = rf
+MeasurementMode = Burst
+MeasurementOffset = 0 dB
+BurstTrigLevelRelative = -30 dB
+BurstMeasurementLength = 200000
+Emulator = 0
+Unit = 0
+Connector = COMMON 1
+InternalConnector = COMMON 1
+CombiningMode = 1
+SubGroups = 10000
+
+[Input 1]
+InputName = UE TX-TX1
+AvgInputLevel = -20 dBm
+CrestFactor = 12 dB
+InLoss = 0 dB
+SpectralInversion = 0
+InputType = rf
+MeasurementMode = Burst
+MeasurementOffset = 0 dB
+BurstTrigLevelRelative = -30 dB
+BurstMeasurementLength = 200000
+Emulator = 0
+Unit = 0
+Connector = COMMON 5
+InternalConnector = COMMON 5
+CombiningMode = 1
+SubGroups = 20000
+
+[Output 0]
+OutputName = UE RX-RX1
+Gain = 2 dB
+ExternalGain = 0 dB
+AdjustMode = level
+OutputLevel = -30 dBm
+OutputType = rf
+SpectralInversion = 0
+Emulator = 0
+Unit = 0
+Connector = COMMON 6
+InternalConnector = COMMON 6
+CombiningMode = 1
+SubGroups = 10000
+
+[Output 1]
+OutputName = gNB RX-RX1
+Gain = 2 dB
+ExternalGain = 0 dB
+AdjustMode = level
+OutputLevel = -30 dBm
+OutputType = rf
+SpectralInversion = 0
+Emulator = 0
+Unit = 0
+Connector = COMMON 2
+InternalConnector = COMMON 2
+CombiningMode = 1
+SubGroups = 20000
+
+[Wizard]
+DataVersion = 1.0
+
+[Device 0]
+Type = Base station
+Name = gNB TX
+TXAntennas = 1
+RXAntennas = 0
+IntSummed = true
+ConnectorGroupCount = 1
+BandwidthList = 0:2e+07 Hz
+FrequencyOffsetList = 0:0 Hz
+CellIdList = 0:0
+
+[Device 1]
+Type = Mobile station
+Name = UE RX
+TXAntennas = 0
+RXAntennas = 1
+IntSummed = true
+ConnectorGroupCount = 1
+
+[Device 2]
+Type = Mobile station
+Name = UE TX
+TXAntennas = 1
+RXAntennas = 0
+IntSummed = true
+ConnectorGroupCount = 1
+
+[Device 3]
+Type = Base station
+Name = gNB RX
+TXAntennas = 0
+RXAntennas = 1
+IntSummed = true
+ConnectorGroupCount = 1
+BandwidthList = 0:2e+07 Hz
+FrequencyOffsetList = 0:0 Hz
+CellIdList = 0:0
+
+[LinkPair 0]
+Links = 0
+BalancePathloss = false
+
+[LinkPair 1]
+Links = 1
+BalancePathloss = false
+
+[Link 0]
+TXDevice = 0
+RXDevice = 1
+ChannelGroup = 0
+SubGroup = 10000
+CreationStyle = Custom
+Technology = 5G TDD
+Type = Downlink
+Name = Downlink
+ConnectorGroupTX = 0
+ConnectorGroupRX = 0
+
+[Link 1]
+TXDevice = 2
+RXDevice = 3
+ChannelGroup = 1
+SubGroup = 20000
+CreationStyle = Custom
+Technology = 5G TDD
+Type = Uplink
+Name = Uplink
+ConnectorGroupTX = 0
+ConnectorGroupRX = 0

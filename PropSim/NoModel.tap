@@ -1,0 +1,26 @@
+; PROPSim Channel Model File, version 1.2
+
+[Model]
+CenterFrequency = 3320000000 Hz
+CirUpdateRate = 1230.480885 Hz
+SampleDensity = 2
+CirCount = 100000
+DistributionSeed = 26500
+Optimise = minimise HW usage
+ChannelCount = 1
+MIMOInputCount = 0
+MIMOOutputCount = 0
+Continuous = true
+ExtendedBandwidth = false
+CssModel = false
+TapGroupCount = 1
+TapGroupTransitionLength = 0
+
+[Tap 0 0]
+Description = 
+Delay = constant, 0
+MeanAmplitude = constant, 0
+StandardModel = constant
+AmplitudeDistribution = constant
+DopplerSpectrum = none
+Phase = 0

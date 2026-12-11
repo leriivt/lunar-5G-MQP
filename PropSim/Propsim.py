@@ -6,6 +6,8 @@ class Propsim:
         self.timeout = timeout
         self.sock = socket.create_connection((host, port), timeout)
         self.stream = self.sock.makefile("rw", newline="\n")
+        self.channel_model_index = 0
+        self.num_channel_models = None
 
     def disconnect(self):
         self.stream.close()
@@ -90,12 +92,9 @@ class Propsim:
         self.write("DIAGnostic:SIMUlation:CLOSE")
 
 
-
-
     '''
     Commands that edit emulation parameters, only use after an emulation has been opened in EDIT mode
     '''
-
     #This command sets the average input level of the specific channel input in dBm. 
     def set_input_level(self, ch, dbm):
         self.write(f"INPut:LEVel:AMPlitude:CH {ch},{dbm}")
@@ -103,3 +102,59 @@ class Propsim:
     #This command sets the gain of the specific channel output in dB. 
     def set_output_gain(self, ch, db):
         self.write(f"OUTPut:GAIN:CH {ch},{db}")
+
+
+    '''
+    Commands that deal with concurrent channel models indexing
+    '''
+    #This command sets concurrent channel model index
+    def set_channel_model_index(self, ch, index):
+        self.write(f"CHannel:MODel:CMI:CH {ch},{index}")
+        self.set_channel_model_index = index
+    
+    #Get concourrent channel model index
+    def get_channel_model_index(self, ch):
+        index = int(self.query(f"CHannel:MODel:CMI:CH? {ch}"))
+        self.channel_model_index = index
+        return index
+
+    #increment concourrent channel model index
+    def increment_channel_model_index(self, ch):
+        index = self.get_channel_model_index(ch)
+        self.set_channel_model_index(ch, index + 1)
+
+    #get the number of channel models in the current emulation
+    def get_channel_model_count(self):
+        concurrent_models = self.query("CHannel:MODel:FILE:CONCurrent?").split(",") #Split the comma-separated string into a list of CIR file names
+        self.num_channel_models = len(concurrent_models)
+        return self.num_channel_models
+
+
+
+'''
+1.  Open the emulation in EDIT mode using the open() or edit() method.
+2.  Set emulation settings based on a config file
+3.  Set the channel model index using set_channel_model_index() method.
+4.  Load the emulation to hardware using the connect() method.
+5.  Run the emulation using the run() method.
+6.  Rewind the emulation to the beginning using the rewind() method.
+7.  Run again for specified number of iterations.
+8.  Stop the emulation using the stop() method.
+9.  Increment the channel moddel index using the increment_channel_model_index() method.
+10. Repeat steps 4-9 for the next channel model index until all channel models have been run.
+
+
+Possible states:
+
+CLOSED          Emulation has not been loaded 
+OPENING         Emulation is loading (simultaneous use of ATE and GUI)
+STOPPING        Emulation is stopping (simultaneous use of ATE and GUI)
+STOPPED         Emulation is not being run
+RUNNING         `Emulation is being run 
+EDITING         Emulation is being edited
+CLOSING         Emulation is closing (simultaneous use of ATE and GUI) 
+ 
+
+ 
+
+'''
